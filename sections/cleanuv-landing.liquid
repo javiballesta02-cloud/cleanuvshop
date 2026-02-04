@@ -1,0 +1,1168 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+{% style %}
+  #cleanuv-landing-{{ section.id }} * {
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #cleanuv-landing-{{ section.id }} {
+    overscroll-behavior: none;
+  }
+
+  @keyframes cleanuv-fade-in-up-{{ section.id }} {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes cleanuv-pulse-{{ section.id }} {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  #cleanuv-landing-{{ section.id }} .animate-fade-in-up {
+    animation: cleanuv-fade-in-up-{{ section.id }} 0.6s ease-out forwards;
+  }
+
+  #cleanuv-landing-{{ section.id }} .animate-pulse-soft {
+    animation: cleanuv-pulse-{{ section.id }} 2s ease-in-out infinite;
+  }
+
+  #cleanuv-landing-{{ section.id }} .btn-primary {
+    min-height: 56px;
+    min-width: 200px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cleanuv-landing-{{ section.id }} .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  #cleanuv-landing-{{ section.id }} .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  #cleanuv-landing-{{ section.id }} .timer-box {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+
+  #cleanuv-landing-{{ section.id }} .product-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  #cleanuv-landing-{{ section.id }} .color-option {
+    width: 100%;
+    min-height: 160px;
+    border-radius: 12px;
+    border: 3px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  #cleanuv-landing-{{ section.id }} .color-option.selected {
+    border-color: #10b981;
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  }
+
+  #cleanuv-landing-{{ section.id }} .price-card {
+    border-radius: 20px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    border: 2px solid #e5e7eb;
+  }
+
+  #cleanuv-landing-{{ section.id }} .price-card.featured {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    transform: scale(1.02);
+  }
+
+  #cleanuv-landing-{{ section.id }} .faq-item {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  #cleanuv-landing-{{ section.id }} .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  #cleanuv-landing-{{ section.id }} .faq-answer.active {
+    max-height: 500px;
+  }
+
+  #cleanuv-landing-{{ section.id }} {
+    scroll-behavior: smooth;
+  }
+{% endstyle %}
+
+<section id="cleanuv-landing-{{ section.id }}" class="bg-white">
+  <header class="sticky-header">
+    <div class="px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        {% if section.settings.logo_svg != blank %}
+          <div class="w-9 h-9">
+            {{ section.settings.logo_svg }}
+          </div>
+        {% else %}
+          <svg width="36" height="36" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25 8 C25 8, 15 18, 15 28 C15 33.5, 19.5 38, 25 38 C30.5 38, 35 33.5, 35 28 C35 18, 25 8, 25 8 Z" stroke="#10b981" stroke-width="2.5" fill="none"/>
+            <path d="M20 22 L23 25" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+            <path d="M27 18 L30 21" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+            <path d="M23 28 L27 32" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        {% endif %}
+        <div>
+          <div class="text-lg font-bold" style="color: #1f2937; line-height: 1;">{{ section.settings.brand_name }}</div>
+          <div class="text-xs tracking-wider" style="color: #10b981; line-height: 1;">{{ section.settings.brand_tagline }}</div>
+        </div>
+      </div>
+      <button type="button" class="bg-green-600 text-white px-5 py-2 rounded-full text-sm font-bold" data-scroll-target="pricing-{{ section.id }}">
+        {{ section.settings.header_cta_label }}
+      </button>
+    </div>
+  </header>
+
+  <section class="px-4 py-8 bg-gradient-to-br from-green-50 to-white">
+    <div class="max-w-lg mx-auto">
+      <div class="flex flex-wrap gap-2 mb-4 justify-center">
+        {% for block in section.blocks %}
+          {% if block.type == 'badge' %}
+            <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: {{ block.settings.badge_bg }}; color: {{ block.settings.badge_color }};">
+              {{ block.settings.badge_text }}
+            </span>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <h1 class="text-4xl font-black leading-tight mb-4 text-center animate-fade-in-up">
+        {{ section.settings.hero_title }}
+        <span class="text-green-600">{{ section.settings.hero_title_highlight }}</span>
+      </h1>
+
+      <p class="text-xl text-gray-700 text-center mb-6">
+        {{ section.settings.hero_subtitle | newline_to_br }}
+      </p>
+
+      <div class="relative mb-6">
+        {% if section.settings.hero_image != blank %}
+          <img src="{{ section.settings.hero_image | image_url: width: 900 }}" alt="{{ section.settings.hero_image_alt }}" class="product-image shadow-2xl animate-fade-in-up" style="animation-delay: 0.2s" id="hero-image-{{ section.id }}">
+        {% else %}
+          <div class="product-image shadow-2xl animate-fade-in-up bg-gray-100 flex items-center justify-center text-gray-400" style="animation-delay: 0.2s; min-height: 280px;">
+            {{ section.settings.hero_image_placeholder }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.hero_discount_label != blank %}
+          <div class="absolute top-3 right-3 bg-red-600 text-white px-4 py-2 rounded-full font-bold text-lg animate-pulse-soft">
+            {{ section.settings.hero_discount_label }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.stock_label != blank %}
+          <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 bg-white px-4 py-2 rounded-full shadow-xl">
+            <p class="text-sm font-bold text-orange-600">⚠️ {{ section.settings.stock_label }} <span class="stock-count" data-stock-count>{{ section.settings.stock_count }}</span></p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="timer-box mb-6">
+        <p class="text-center text-sm mb-2">{{ section.settings.timer_label }}</p>
+        <div class="flex justify-center gap-3 text-3xl font-mono" data-countdown>
+          <span data-hours>23</span>:<span data-minutes>45</span>:<span data-seconds>12</span>
+        </div>
+        <div class="flex justify-center gap-3 text-xs mt-1">
+          <span>HORAS</span>
+          <span>MIN</span>
+          <span>SEG</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-xl mb-6">
+        <div class="flex items-center justify-center gap-4 mb-4">
+          <span class="text-2xl text-gray-400 line-through">{{ section.settings.hero_price_compare }}</span>
+          <span class="text-5xl font-black text-green-600">{{ section.settings.hero_price }}</span>
+        </div>
+        <p class="text-center text-sm text-gray-600 mb-4">{{ section.settings.hero_price_note }}</p>
+        <button type="button" class="btn-primary w-full" data-scroll-target="pricing-{{ section.id }}">
+          {{ section.settings.hero_cta_label }}
+        </button>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <div class="flex -space-x-2">
+          {% for block in section.blocks %}
+            {% if block.type == 'avatar' %}
+              <div class="w-10 h-10 rounded-full border-2 border-white" style="background: {{ block.settings.avatar_gradient }};"></div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <p class="text-sm text-gray-600">
+          <strong>{{ section.settings.social_proof_title }}</strong><br>{{ section.settings.social_proof_text }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50">
+    <div class="px-4">
+      <h2 class="text-3xl font-black text-center mb-8">{{ section.settings.benefits_title }}</h2>
+
+      <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto">
+        {% for block in section.blocks %}
+          {% if block.type == 'benefit' %}
+            <div class="bg-white rounded-2xl p-6 text-center shadow-sm">
+              <div class="text-4xl mb-3">{{ block.settings.benefit_icon }}</div>
+              <h3 class="font-bold mb-2">{{ block.settings.benefit_title }}</h3>
+              <p class="text-sm text-gray-600">{{ block.settings.benefit_text }}</p>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white">
+    <div class="px-4 max-w-lg mx-auto">
+      <h2 class="text-3xl font-black text-center mb-6">{{ section.settings.color_title }}</h2>
+      <p class="text-center text-gray-600 mb-8">{{ section.settings.color_subtitle }}</p>
+
+      <div class="grid grid-cols-2 gap-4 mb-8">
+        {% assign first_color = true %}
+        {% for block in section.blocks %}
+          {% if block.type == 'color' %}
+            <div class="color-option {% if first_color %}selected border-green-600{% endif %} overflow-hidden relative"
+              data-color-option="{{ block.settings.color_handle }}"
+              data-color-name="{{ block.settings.color_name }}"
+              data-variant-id="{{ block.settings.variant_id }}"
+              {% if block.settings.hero_image != blank %}data-hero-image="{{ block.settings.hero_image | image_url: width: 900 }}"{% endif %}>
+              {% if block.settings.color_image != blank %}
+                <img src="{{ block.settings.color_image | image_url: width: 500 }}" alt="{{ block.settings.color_name }}" class="w-full h-full object-cover">
+              {% else %}
+                <div class="w-full h-full bg-gray-100 flex items-center justify-center text-gray-400">{{ block.settings.color_image_placeholder }}</div>
+              {% endif %}
+              {% if block.settings.badge_text != blank %}
+                <span class="absolute top-2 right-2 text-white text-xs px-2 py-1 rounded-full" style="background: {{ block.settings.badge_color }};">
+                  {{ block.settings.badge_text }}
+                </span>
+              {% endif %}
+            </div>
+            {% assign first_color = false %}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="bg-green-50 rounded-xl p-4 text-center">
+        <p class="text-sm text-green-800">
+          <strong>{{ section.settings.color_selected_label }}</strong>
+          <span data-selected-color-name>{{ section.settings.default_color_name }}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gradient-to-br from-orange-50 to-yellow-50">
+    <div class="px-4 max-w-lg mx-auto">
+      <div class="bg-white rounded-2xl p-6 shadow-xl">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="text-5xl">{{ section.settings.glove_icon }}</div>
+          <div>
+            <h3 class="text-2xl font-black mb-2">{{ section.settings.glove_title }}</h3>
+            <p class="text-sm text-gray-600">{{ section.settings.glove_subtitle }}</p>
+          </div>
+        </div>
+
+        <div class="bg-orange-50 rounded-xl p-4 mb-4">
+          <p class="text-sm font-semibold mb-2">{{ section.settings.glove_highlight }}</p>
+          <ul class="text-sm space-y-1 text-gray-700">
+            {% for block in section.blocks %}
+              {% if block.type == 'glove_item' %}
+                <li>✓ {{ block.settings.glove_item }}</li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+
+        <p class="text-xs text-gray-600 italic">{{ section.settings.glove_note }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing-{{ section.id }}" class="py-12 bg-white">
+    <div class="px-4 max-w-lg mx-auto">
+      <h2 class="text-3xl font-black text-center mb-3">{{ section.settings.pricing_title }}</h2>
+      <p class="text-center text-gray-600 mb-8">{{ section.settings.pricing_subtitle }}</p>
+
+      {% for block in section.blocks %}
+        {% if block.type == 'pack' %}
+          <div class="price-card mb-6 {% if block.settings.is_featured %}featured relative{% endif %}" data-pack="{{ block.settings.pack_id }}" data-variant-id="{{ block.settings.variant_id }}">
+            {% if block.settings.is_featured %}
+              <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 text-white px-6 py-1 rounded-full text-sm font-bold shadow-lg" style="background: linear-gradient(90deg, #f97316 0%, #ef4444 100%);">
+                {{ block.settings.featured_badge }}
+              </div>
+            {% endif %}
+
+            <div class="text-center mb-4 {% if block.settings.is_featured %}pt-4{% endif %}">
+              <p class="text-sm text-gray-600 mb-1">{{ block.settings.pack_label }}</p>
+              <h3 class="text-2xl font-bold mb-2">{{ block.settings.pack_title }}</h3>
+              <div class="flex items-center justify-center gap-3 mb-2">
+                <span class="text-xl text-gray-400 line-through">{{ block.settings.pack_compare_price }}</span>
+                <span class="text-4xl font-black text-green-600">{{ block.settings.pack_price }}</span>
+              </div>
+              <p class="text-sm text-green-600 font-semibold">{{ block.settings.pack_savings }}</p>
+            </div>
+
+            <div class="rounded-xl p-4 mb-4 {% if block.settings.is_featured %}bg-white border-2 border-green-300{% else %}bg-gray-50{% endif %}">
+              <p class="text-sm font-semibold mb-2">{{ block.settings.pack_includes_label }}</p>
+              <ul class="text-sm space-y-1">
+                {% for i in (1..5) %}
+                  {% assign item_key = 'pack_item_' | append: i %}
+                  {% assign item_value = block.settings[item_key] %}
+                  {% if item_value != blank %}
+                    <li>✓ {{ item_value }}</li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+
+            <button type="button" class="w-full py-4 rounded-full font-bold text-lg {% if block.settings.is_featured %}bg-green-600 text-white shadow-xl{% else %}bg-gray-900 text-white{% endif %}" data-pack-cta="{{ block.settings.pack_id }}">
+              {{ block.settings.pack_cta_label }}
+            </button>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      <div class="flex flex-wrap justify-center gap-4 mt-8">
+        {% for block in section.blocks %}
+          {% if block.type == 'trust_badge' %}
+            <span class="text-xs bg-gray-100 px-3 py-2 rounded-full">{{ block.settings.trust_badge_text }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="mt-6 bg-orange-50 rounded-xl p-4 text-center">
+        <p class="text-sm font-bold text-orange-800">⚠️ {{ section.settings.stock_label }} <span class="stock-count" data-stock-count>{{ section.settings.stock_count }}</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50">
+    <div class="px-4 max-w-lg mx-auto">
+      <h2 class="text-3xl font-black text-center mb-8">{{ section.settings.faq_title }}</h2>
+
+      <div class="space-y-4">
+        {% for block in section.blocks %}
+          {% if block.type == 'faq' %}
+            <div class="faq-item bg-white rounded-xl overflow-hidden">
+              <button type="button" class="w-full p-4 text-left flex justify-between items-center" data-faq-toggle="{{ block.id }}">
+                <span class="font-bold">{{ block.settings.question }}</span>
+                <span class="text-2xl" data-faq-icon="{{ block.id }}">+</span>
+              </button>
+              <div class="faq-answer px-4 pb-4" data-faq-answer="{{ block.id }}">
+                <p class="text-sm text-gray-600">{{ block.settings.answer }}</p>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-gradient-to-br from-green-600 to-emerald-700 text-white">
+    <div class="px-4 max-w-lg mx-auto text-center">
+      <h2 class="text-3xl font-black mb-4">{{ section.settings.footer_cta_title }}</h2>
+      <p class="text-xl mb-8 opacity-90">{{ section.settings.footer_cta_subtitle }}</p>
+      <button type="button" class="bg-white text-green-600 px-10 py-5 rounded-full font-bold text-xl shadow-2xl" data-scroll-target="pricing-{{ section.id }}">
+        {{ section.settings.footer_cta_label }}
+      </button>
+      <p class="text-sm mt-6 opacity-75">{{ section.settings.footer_cta_note }}</p>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-white py-8">
+    <div class="px-4 max-w-lg mx-auto">
+      <div class="flex items-center gap-2 justify-center mb-6">
+        {% if section.settings.logo_svg != blank %}
+          <div class="w-10 h-10">
+            {{ section.settings.logo_svg }}
+          </div>
+        {% endif %}
+        <div>
+          <div class="text-xl font-bold">{{ section.settings.brand_name }}</div>
+          <div class="text-xs text-green-400">{{ section.settings.brand_tagline }}</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-sm text-center mb-6">
+        {% for block in section.blocks %}
+          {% if block.type == 'footer_link' %}
+            <a href="{{ block.settings.link_url }}" class="text-gray-400 hover:text-white">{{ block.settings.link_label }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="text-center text-xs text-gray-500 mb-4">
+        {{ section.settings.footer_legal_links }}
+      </div>
+
+      <div class="text-center text-xs text-gray-500">
+        {{ section.settings.footer_copyright }}
+      </div>
+    </div>
+  </footer>
+</section>
+
+<script>
+  (() => {
+    const section = document.getElementById('cleanuv-landing-{{ section.id }}');
+    if (!section) return;
+
+    const heroImage = section.querySelector('#hero-image-{{ section.id }}');
+    const selectedColorName = section.querySelector('[data-selected-color-name]');
+    const colorOptions = Array.from(section.querySelectorAll('[data-color-option]'));
+    const packs = Array.from(section.querySelectorAll('[data-pack]'));
+    const stockCounters = Array.from(section.querySelectorAll('[data-stock-count]'));
+
+    let selectedVariantId = colorOptions[0]?.dataset.variantId || '';
+    let selectedHeroImage = colorOptions[0]?.dataset.heroImage || '';
+
+    const setSelectedColor = (option) => {
+      colorOptions.forEach((item) => item.classList.remove('selected', 'border-green-600'));
+      option.classList.add('selected', 'border-green-600');
+      selectedVariantId = option.dataset.variantId;
+      selectedHeroImage = option.dataset.heroImage;
+      if (selectedColorName) {
+        selectedColorName.textContent = option.dataset.colorName || '';
+      }
+      if (heroImage && selectedHeroImage) {
+        heroImage.src = selectedHeroImage;
+      }
+    };
+
+    colorOptions.forEach((option) => {
+      option.addEventListener('click', () => setSelectedColor(option));
+    });
+
+    section.querySelectorAll('[data-pack-cta]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const packId = button.dataset.packCta;
+        const pack = packs.find((item) => item.dataset.pack === packId);
+        let variantId = pack?.dataset.variantId || '';
+        if (packId === 'pack-1') {
+          variantId = selectedVariantId;
+        }
+
+        if (!variantId) {
+          alert('{{ section.settings.variant_error }}');
+          return;
+        }
+
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            items: [{
+              id: variantId,
+              quantity: 1
+            }]
+          })
+        })
+          .then((response) => response.json())
+          .then(() => {
+            window.location.href = '/cart';
+          })
+          .catch(() => {
+            alert('{{ section.settings.cart_error }}');
+          });
+      });
+    });
+
+    section.querySelectorAll('[data-scroll-target]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const targetId = button.dataset.scrollTarget;
+        const target = section.querySelector(`#${targetId}`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    section.querySelectorAll('[data-faq-toggle]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.faqToggle;
+        section.querySelectorAll('[data-faq-answer]').forEach((answer) => {
+          if (answer.dataset.faqAnswer !== id) {
+            answer.classList.remove('active');
+          }
+        });
+        section.querySelectorAll('[data-faq-icon]').forEach((icon) => {
+          if (icon.dataset.faqIcon !== id) {
+            icon.textContent = '+';
+          }
+        });
+
+        const answer = section.querySelector(`[data-faq-answer="${id}"]`);
+        const icon = section.querySelector(`[data-faq-icon="${id}"]`);
+        if (!answer || !icon) return;
+
+        if (answer.classList.contains('active')) {
+          answer.classList.remove('active');
+          icon.textContent = '+';
+        } else {
+          answer.classList.add('active');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    const timer = section.querySelector('[data-countdown]');
+    if (timer) {
+      const endTime = Date.now() + (24 * 60 * 60 * 1000);
+      const hours = timer.querySelector('[data-hours]');
+      const minutes = timer.querySelector('[data-minutes]');
+      const seconds = timer.querySelector('[data-seconds]');
+      setInterval(() => {
+        const distance = endTime - Date.now();
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+        if (hours) hours.textContent = String(h).padStart(2, '0');
+        if (minutes) minutes.textContent = String(m).padStart(2, '0');
+        if (seconds) seconds.textContent = String(s).padStart(2, '0');
+      }, 1000);
+    }
+
+    let stock = Number(localStorage.getItem('cleanuv-stock') || '{{ section.settings.stock_count }}');
+    setInterval(() => {
+      if (stock > {{ section.settings.stock_min }}) {
+        stock -= 1;
+      } else {
+        stock = {{ section.settings.stock_count }};
+      }
+      localStorage.setItem('cleanuv-stock', String(stock));
+      stockCounters.forEach((node) => {
+        node.textContent = stock;
+      });
+    }, {{ section.settings.stock_interval_ms }});
+
+    if (colorOptions[0]) {
+      setSelectedColor(colorOptions[0]);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Cleanuv Landing",
+  "settings": [
+    {
+      "type": "html",
+      "id": "logo_svg",
+      "label": "Logo SVG (opcional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Nombre marca",
+      "default": "cleanuv"
+    },
+    {
+      "type": "text",
+      "id": "brand_tagline",
+      "label": "Tagline marca",
+      "default": "QUITAPELOS"
+    },
+    {
+      "type": "text",
+      "id": "header_cta_label",
+      "label": "CTA header",
+      "default": "Comprar"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Título hero",
+      "default": "Elimina pelos en"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_highlight",
+      "label": "Título hero destacado",
+      "default": "segundos"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Subtítulo hero",
+      "default": "Sin recambios nunca más.\nAhorra +60€ cada año"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Imagen hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Texto alternativo imagen hero",
+      "default": "Rodillo Cleanuv"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_placeholder",
+      "label": "Placeholder imagen hero",
+      "default": "Sube aquí tu imagen principal"
+    },
+    {
+      "type": "text",
+      "id": "hero_discount_label",
+      "label": "Etiqueta descuento",
+      "default": "-50%"
+    },
+    {
+      "type": "text",
+      "id": "stock_label",
+      "label": "Texto stock",
+      "default": "Solo quedan"
+    },
+    {
+      "type": "number",
+      "id": "stock_count",
+      "label": "Stock inicial",
+      "default": 8
+    },
+    {
+      "type": "number",
+      "id": "stock_min",
+      "label": "Stock mínimo antes de reiniciar",
+      "default": 3
+    },
+    {
+      "type": "number",
+      "id": "stock_interval_ms",
+      "label": "Intervalo stock (ms)",
+      "default": 60000
+    },
+    {
+      "type": "text",
+      "id": "timer_label",
+      "label": "Texto temporizador",
+      "default": "🔥 OFERTA 50% TERMINA EN:"
+    },
+    {
+      "type": "text",
+      "id": "hero_price_compare",
+      "label": "Precio tachado hero",
+      "default": "29,95€"
+    },
+    {
+      "type": "text",
+      "id": "hero_price",
+      "label": "Precio hero",
+      "default": "14,95€"
+    },
+    {
+      "type": "text",
+      "id": "hero_price_note",
+      "label": "Nota precio hero",
+      "default": "Precio por rodillo individual"
+    },
+    {
+      "type": "text",
+      "id": "hero_cta_label",
+      "label": "CTA hero",
+      "default": "CONSEGUIR MI CLEANUV® →"
+    },
+    {
+      "type": "text",
+      "id": "social_proof_title",
+      "label": "Título social proof",
+      "default": "+1,200 personas"
+    },
+    {
+      "type": "text",
+      "id": "social_proof_text",
+      "label": "Texto social proof",
+      "default": "lo compraron esta semana"
+    },
+    {
+      "type": "text",
+      "id": "benefits_title",
+      "label": "Título beneficios",
+      "default": "¿Por qué Cleanuv®?"
+    },
+    {
+      "type": "text",
+      "id": "color_title",
+      "label": "Título colores",
+      "default": "Elige tu color favorito"
+    },
+    {
+      "type": "text",
+      "id": "color_subtitle",
+      "label": "Subtítulo colores",
+      "default": "Todos los colores al mismo precio"
+    },
+    {
+      "type": "text",
+      "id": "color_selected_label",
+      "label": "Etiqueta color seleccionado",
+      "default": "Color seleccionado:"
+    },
+    {
+      "type": "text",
+      "id": "default_color_name",
+      "label": "Nombre color por defecto",
+      "default": "Verde Menta"
+    },
+    {
+      "type": "text",
+      "id": "glove_icon",
+      "label": "Icono guante",
+      "default": "🧤"
+    },
+    {
+      "type": "text",
+      "id": "glove_title",
+      "label": "Título guante",
+      "default": "+ Guante Quitapelos"
+    },
+    {
+      "type": "text",
+      "id": "glove_subtitle",
+      "label": "Subtítulo guante",
+      "default": "Incluido en Pack Ahorro y Familiar"
+    },
+    {
+      "type": "text",
+      "id": "glove_highlight",
+      "label": "Texto destacado guante",
+      "default": "🎯 Perfecto para tejidos gruesos:"
+    },
+    {
+      "type": "textarea",
+      "id": "glove_note",
+      "label": "Nota guante",
+      "default": "💡 El rodillo es mejor para ropa delicada. El guante para superficies rugosas."
+    },
+    {
+      "type": "text",
+      "id": "pricing_title",
+      "label": "Título pricing",
+      "default": "Elige tu pack"
+    },
+    {
+      "type": "text",
+      "id": "pricing_subtitle",
+      "label": "Subtítulo pricing",
+      "default": "Envío gratis en todos los packs"
+    },
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "Título FAQ",
+      "default": "Preguntas Frecuentes"
+    },
+    {
+      "type": "text",
+      "id": "footer_cta_title",
+      "label": "Título CTA final",
+      "default": "¿Listo para decir adiós a los pelos?"
+    },
+    {
+      "type": "text",
+      "id": "footer_cta_subtitle",
+      "label": "Subtítulo CTA final",
+      "default": "Más de 1,200 personas ya lo hicieron esta semana"
+    },
+    {
+      "type": "text",
+      "id": "footer_cta_label",
+      "label": "Botón CTA final",
+      "default": "CONSEGUIR MI CLEANUV® →"
+    },
+    {
+      "type": "text",
+      "id": "footer_cta_note",
+      "label": "Nota CTA final",
+      "default": "✓ Envío Gratis • ✓ 30 Días Garantía • ✓ Pago Seguro"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_legal_links",
+      "label": "Links legales (HTML)",
+      "default": "<a href=\"#\" class=\"hover:text-gray-300\">Términos</a> • <a href=\"#\" class=\"hover:text-gray-300\">Privacidad</a> • <a href=\"#\" class=\"hover:text-gray-300\">Aviso Legal</a>"
+    },
+    {
+      "type": "text",
+      "id": "footer_copyright",
+      "label": "Copyright",
+      "default": "© 2025 Cleanuv®. Todos los derechos reservados."
+    },
+    {
+      "type": "text",
+      "id": "variant_error",
+      "label": "Error variante",
+      "default": "Añade los IDs de variantes en el editor."
+    },
+    {
+      "type": "text",
+      "id": "cart_error",
+      "label": "Error carrito",
+      "default": "Hubo un error al añadir al carrito. Por favor, inténtalo de nuevo."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Texto",
+          "default": "⭐ 4.8/5"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Fondo",
+          "default": "#FEF3C7"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Color texto",
+          "default": "#92400E"
+        }
+      ]
+    },
+    {
+      "type": "avatar",
+      "name": "Avatar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "avatar_gradient",
+          "label": "Gradiente CSS",
+          "default": "linear-gradient(135deg, #60A5FA 0%, #2563EB 100%)"
+        }
+      ]
+    },
+    {
+      "type": "benefit",
+      "name": "Beneficio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "benefit_icon",
+          "label": "Icono",
+          "default": "♻️"
+        },
+        {
+          "type": "text",
+          "id": "benefit_title",
+          "label": "Título",
+          "default": "Sin Recambios"
+        },
+        {
+          "type": "text",
+          "id": "benefit_text",
+          "label": "Texto",
+          "default": "Úsalo infinitas veces"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "name": "Color",
+      "settings": [
+        {
+          "type": "text",
+          "id": "color_handle",
+          "label": "Handle color (sin espacios)",
+          "default": "verde"
+        },
+        {
+          "type": "text",
+          "id": "color_name",
+          "label": "Nombre color",
+          "default": "Verde Menta"
+        },
+        {
+          "type": "image_picker",
+          "id": "color_image",
+          "label": "Imagen color"
+        },
+        {
+          "type": "text",
+          "id": "color_image_placeholder",
+          "label": "Placeholder imagen color",
+          "default": "Sube imagen del color"
+        },
+        {
+          "type": "image_picker",
+          "id": "hero_image",
+          "label": "Imagen hero (si aplica)"
+        },
+        {
+          "type": "text",
+          "id": "variant_id",
+          "label": "ID variante Shopify",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge (opcional)",
+          "default": "✨ Popular"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Color badge",
+          "default": "#16A34A"
+        }
+      ]
+    },
+    {
+      "type": "glove_item",
+      "name": "Guante item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "glove_item",
+          "label": "Texto",
+          "default": "Alfombras y felpudos"
+        }
+      ]
+    },
+    {
+      "type": "pack",
+      "name": "Pack",
+      "settings": [
+        {
+          "type": "text",
+          "id": "pack_id",
+          "label": "ID pack (pack-1, pack-2, pack-3)",
+          "default": "pack-1"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_featured",
+          "label": "Destacar pack",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "featured_badge",
+          "label": "Badge destacado",
+          "default": "🔥 MÁS VENDIDO"
+        },
+        {
+          "type": "text",
+          "id": "pack_label",
+          "label": "Etiqueta pack",
+          "default": "Pack Básico"
+        },
+        {
+          "type": "text",
+          "id": "pack_title",
+          "label": "Título pack",
+          "default": "1 Rodillo Cleanuv®"
+        },
+        {
+          "type": "text",
+          "id": "pack_compare_price",
+          "label": "Precio tachado",
+          "default": "29,95€"
+        },
+        {
+          "type": "text",
+          "id": "pack_price",
+          "label": "Precio actual",
+          "default": "14,95€"
+        },
+        {
+          "type": "text",
+          "id": "pack_savings",
+          "label": "Texto ahorro",
+          "default": "AHORRA 15€"
+        },
+        {
+          "type": "text",
+          "id": "pack_includes_label",
+          "label": "Etiqueta incluye",
+          "default": "Incluye:"
+        },
+        {
+          "type": "text",
+          "id": "pack_item_1",
+          "label": "Item 1",
+          "default": "1x Rodillo (color a elegir)"
+        },
+        {
+          "type": "text",
+          "id": "pack_item_2",
+          "label": "Item 2",
+          "default": "Envío Gratis"
+        },
+        {
+          "type": "text",
+          "id": "pack_item_3",
+          "label": "Item 3",
+          "default": "30 días garantía devolución"
+        },
+        {
+          "type": "text",
+          "id": "pack_item_4",
+          "label": "Item 4",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "pack_item_5",
+          "label": "Item 5",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "pack_cta_label",
+          "label": "CTA pack",
+          "default": "COMPRAR AHORA"
+        },
+        {
+          "type": "text",
+          "id": "variant_id",
+          "label": "ID variante Shopify (para packs 2/3)",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "type": "trust_badge",
+      "name": "Trust badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "trust_badge_text",
+          "label": "Texto",
+          "default": "🚚 Envío Gratis"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "¿Cómo funciona exactamente?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Respuesta",
+          "default": "Pasas el rodillo por la superficie con pelos, las microfibras los atrapan."
+        }
+      ]
+    },
+    {
+      "type": "footer_link",
+      "name": "Footer link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Texto link",
+          "default": "Contacto"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "URL",
+          "default": "/pages/contacto"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cleanuv Landing",
+      "blocks": [
+        { "type": "badge" },
+        { "type": "badge" },
+        { "type": "badge" },
+        { "type": "avatar" },
+        { "type": "avatar" },
+        { "type": "avatar" },
+        { "type": "benefit" },
+        { "type": "benefit" },
+        { "type": "benefit" },
+        { "type": "benefit" },
+        { "type": "color" },
+        { "type": "color" },
+        { "type": "color" },
+        { "type": "color" },
+        { "type": "glove_item" },
+        { "type": "glove_item" },
+        { "type": "glove_item" },
+        { "type": "pack" },
+        { "type": "pack" },
+        { "type": "pack" },
+        { "type": "trust_badge" },
+        { "type": "trust_badge" },
+        { "type": "trust_badge" },
+        { "type": "trust_badge" },
+        { "type": "faq" },
+        { "type": "faq" },
+        { "type": "faq" },
+        { "type": "faq" },
+        { "type": "faq" },
+        { "type": "footer_link" },
+        { "type": "footer_link" },
+        { "type": "footer_link" },
+        { "type": "footer_link" }
+      ]
+    }
+  ]
+}
+{% endschema %}
